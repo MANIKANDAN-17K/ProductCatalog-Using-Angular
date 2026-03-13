@@ -1,0 +1,56 @@
+<div class="detail-overlay" (click)="onClose()">
+  <div class="detail-panel" (click)="$event.stopPropagation()">
+
+    <div class="detail-header">
+      <div class="header-left">
+        <span class="detail-emoji">{{ product.emoji }}</span>
+        <div>
+          <h2 class="detail-title">{{ product.name }}</h2>
+          <span class="detail-category">{{ product.category }}</span>
+        </div>
+      </div>
+      <button class="close-btn" (click)="onClose()">✕ Close</button>
+    </div>
+
+    <p class="detail-description">{{ product.description }}</p>
+
+    <div class="detail-meta">
+      <div class="meta-item">
+        <span class="meta-label">Rating</span>
+        <span class="meta-value">⭐ {{ product.rating }} / 5</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Stock</span>
+        <span class="meta-value">{{ product.stock }} units</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Price</span>
+        <span class="meta-value">${{ product.price }}</span>
+      </div>
+    </div>
+
+    <div class="tags-section">
+      <span class="tags-label">Tags:</span>
+      <span class="tag" *ngFor="let tag of product.tags">{{ tag }}</span>
+    </div>
+
+    <div class="quantity-section">
+      <span class="qty-label">Quantity</span>
+      <div class="qty-controls">
+        <button class="qty-btn" (click)="decreaseQty()" [disabled]="quantity <= 1">−</button>
+        <span class="qty-value">{{ quantity }}</span>
+        <button class="qty-btn" (click)="increaseQty()" [disabled]="quantity >= product.stock">+</button>
+      </div>
+      <span class="total-price">Total: ${{ totalPrice }}</span>
+    </div>
+
+    <button class="cart-btn" (click)="addToCart()" *ngIf="!addedToCart">
+      Add to Cart
+    </button>
+
+    <div class="added-message" *ngIf="addedToCart">
+      ✓ Added {{ quantity }}x {{ product.name }} to cart!
+    </div>
+
+  </div>
+</div>

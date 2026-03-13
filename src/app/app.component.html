@@ -1,0 +1,23 @@
+<div class="app-wrapper">
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon">🛍️</span>
+      <div>
+        <h1 class="brand-title">{{ title }}</h1>
+        <span class="brand-subtitle">{{ subtitle }}</span>
+      </div>
+    </div>
+    <nav class="navbar-links">
+      <a href="#" class="nav-link active">Products</a>
+      <a href="#" class="nav-link">Cart</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <app-product-list></app-product-list>
+  </main>
+
+  <footer class="footer">
+    <p>Angular Learning Project · {{ year }} · Built with <code>ng new product-catalog</code></p>
+  </footer>
+</div>

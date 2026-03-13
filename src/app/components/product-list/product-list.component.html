@@ -1,0 +1,57 @@
+<div class="product-list-container">
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-label">Total Products</span>
+      <span class="stat-value">{{ stats.total }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Showing</span>
+      <span class="stat-value">{{ filteredProducts.length }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Avg Price</span>
+      <span class="stat-value">${{ stats.avgPrice }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">In Stock</span>
+      <span class="stat-value">{{ stats.inStock }}</span>
+    </div>
+  </div>
+
+  <app-search-bar (searchChanged)="onSearch($event)"></app-search-bar>
+
+  <div class="category-filters">
+    <button
+      *ngFor="let cat of categories"
+      class="category-btn"
+      [class.active]="cat === activeCategory"
+      (click)="onCategoryChange(cat)"
+    >
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredProducts.length === 0">
+    <p>No products found for "{{ searchTerm }}"</p>
+    <button (click)="onSearch('')">Clear search</button>
+  </div>
+
+  <div class="product-grid" *ngIf="filteredProducts.length > 0">
+    <app-product-card
+      *ngFor="let p of filteredProducts; trackBy: trackByProductId"
+      [product]="p"
+      [isSelected]="selectedProduct?.id === p.id"
+      (productSelected)="onProductSelected($event)"
+    >
+    </app-product-card>
+  </div>
+
+  <app-product-detail
+    *ngIf="selectedProduct"
+    [product]="selectedProduct!"
+    (closed)="onDetailClosed()"
+  >
+  </app-product-detail>
+
+</div>

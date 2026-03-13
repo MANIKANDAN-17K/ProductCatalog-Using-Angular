@@ -1,0 +1,27 @@
+<div class="search-container">
+  <div class="search-label">
+    <span>Search products</span>
+    
+  </div>
+
+  <div class="search-input-wrapper">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onInput()"
+      placeholder="Search by name, category, or tag..."
+      class="search-input"
+    />
+    <button
+      *ngIf="searchTerm.length > 0"
+      (click)="clearSearch()"
+      class="clear-btn"
+    >
+      ✕
+    </button>
+  </div>
+
+  <div class="search-status" *ngIf="searchTerm">
+    Searching for: <strong>{{ searchTerm }}</strong>
+  </div>
+</div>
